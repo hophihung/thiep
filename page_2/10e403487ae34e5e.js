@@ -1,0 +1,9 @@
+(globalThis["webpackChunk_canva_web"] = globalThis["webpackChunk_canva_web"] || []).push([[97857],{
+
+/***/ 796440:
+function(_, __, __webpack_require__) {__webpack_require__.n_x = __webpack_require__.n;const __web_req__ = __webpack_require__;__web_req__(944221);__web_req__(427414);globalThis._5f74ec40302898c5a55451c9fbd04240 = globalThis._5f74ec40302898c5a55451c9fbd04240 || {};(function(__c) {var rvd=function(a,b){b=a.Tf.get(__c.Gu(b));return b!=null?a.i6.get(__c.Gu(b.ref)):void 0},svd=__webpack_require__(815703).F;var tvd=__webpack_require__(821364),uvd=tvd.fm,vvd=tvd.h5,wvd=tvd.XI;var xvd=({expr:a,resource:b,iG:c,df:d,$Ma:e,J:f})=>{let g;const h=uvd(()=>{const k=__c.iCa(c,b.ref.ref);k!==g&&(g=k,k.catch(svd.wrap(l=>{f.Db(l,{Vd:"Failed to render brand blueprint",extra:new Map([["blueprintId",b.ref.ref.id],["blueprintVersion",String(b.ref.ref.version)]])})})))});return{Oa:a.list(()=>{const k=rvd(c,b.ref.ref);if(!k)return[];__c.x(k.type==="group","Expected group element");const l=k.Yq,m=d.ref;return m&&l!=null?k.Oa.filter(__c.pa).map(n=>e.create(n,m,l.HF)):k.Oa.filter(__c.pa).map(n=>
+__c.iG.create({...n,locked:!0,kg:!0}))}),kk:h}};__c.R0c={$k:__c.zy()(({Vy:{expr:a,J:b},ng:{iG:c,...d}})=>{const e=new __c.oWc(a,d.Tb);return{...__c.aV,metadata:{type:"blueprint",wM:f=>f.po.resource.ref.id,name:__c.L("IqoIzw")},C:{type:0,Pt:({C:f})=>{const g=__c.y(d.Tb),{kk:h,Oa:k}=xvd({expr:a,resource:f.po.resource,iG:c,df:f.po.df,$Ma:e,J:b}),l=vvd(()=>__c.Np(g,k));return{Oa:k,kk:wvd(()=>{l();h()})}}}}})};
+}).call(globalThis, globalThis._5f74ec40302898c5a55451c9fbd04240);}
+
+}])
+//# sourceMappingURL=sourcemaps/10e403487ae34e5e.js.map

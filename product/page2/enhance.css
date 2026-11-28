@@ -1,0 +1,21 @@
+/* Hiệu ứng chuyển động Page 2 (tách riêng, không đụng vào DOM/CSS gốc của Canva) */
+html.js-reveal .rv {
+  opacity: 0;
+  translate: 0 36px;
+  scale: .96;
+  transition: opacity .9s cubic-bezier(.22,.8,.3,1) var(--rv-delay, 0ms),
+              translate .9s cubic-bezier(.22,.8,.3,1) var(--rv-delay, 0ms),
+              scale .9s cubic-bezier(.22,.8,.3,1) var(--rv-delay, 0ms);
+  will-change: opacity, translate, scale;
+}
+html.js-reveal .rv.rv-in { opacity: 1; translate: 0 0; scale: 1; }
+
+/* ảnh/khung trang trí (ảnh polaroid, phong bì...) trượt nhẹ từ bên */
+html.js-reveal .rv.rv-img { translate: 0 48px; scale: .9; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .rv { transition: none; opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* Bỏ chân trang Điều khoản & Chính sách quyền riêng tư của Canva */
+.footer-overflow-container, #modal, #modal_backdrop, #privacy_policy_modal { display: none !important; }

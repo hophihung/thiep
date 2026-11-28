@@ -1,0 +1,76 @@
+@font-face { font-family: 'NewIconScript'; src: url('./assets/script.woff') format('woff'); }
+@font-face { font-family: 'Perandory';     src: url('./assets/caps.woff')   format('woff'); }
+@font-face { font-family: 'LuxuriousScript'; src: url('./assets/handle.woff') format('woff'); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #fff; overflow: hidden; }
+
+/* nền mờ phía sau khi xem trên màn hình rộng */
+.backdrop {
+  position: fixed; inset: 0;
+  background: #fff url('./assets/bg-lily.png') center / cover no-repeat;
+  filter: blur(24px) brightness(1.05); transform: scale(1.1);
+}
+
+.fit { position: fixed; left: 50%; top: 50%; width: 360px; height: 720px; transform-origin: 0 0; }
+
+.page {
+  position: relative; width: 360px; height: 720px; overflow: hidden;
+  background: #fff; color: rgb(120, 94, 87);
+  box-shadow: 0 0 40px rgba(0, 0, 0, .12);
+  user-select: none;
+}
+.page > * { position: absolute; }
+.page img { display: block; pointer-events: none; }
+
+.bg { left: -22.72px; top: 0; width: 405.45px; height: 720px; }
+
+.title-script {
+  left: 36px; top: 145.56px; width: 286.25px; height: 66.76px;
+  font: 400 55.78px/77.9px 'NewIconScript', cursive; text-align: center; white-space: nowrap;
+  transform: translateY(-5.58px);
+  text-shadow: 0 2.09px 3.45px rgba(0,0,0,.106);
+}
+.cap {
+  left: 282.32px; top: 129.73px; width: 46.04px; height: 44.95px;
+  transform: rotate(-11.88deg) scaleX(-1);
+}
+.title-caps {
+  left: 59.18px; top: 201.21px; width: 246.57px; height: 44.15px;
+  font: 400 36.84px/51.5px 'Perandory', serif; letter-spacing: -.018em; text-transform: uppercase;
+  text-align: center; white-space: nowrap; transform: translateY(-3.68px);
+  text-shadow: 0 1.38px 2.28px rgba(0,0,0,.106);
+}
+
+.envelope {
+  left: 68.64px; top: 253.36px; width: 236.7px; height: 169.24px;
+  border-radius: 13px; object-fit: fill;
+}
+.seal {
+  left: 159.16px; top: 304.7px; width: 55.66px; height: 66.55px; display: block;
+  cursor: pointer; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25));
+  transition: transform .25s ease;
+}
+.seal img { width: 100%; height: 100%; }
+.seal:hover { transform: scale(1.08) rotate(-3deg); }
+.seal:active { transform: scale(.94); }
+
+.hint {
+  left: 68.64px; top: 440.69px; width: 227.65px; height: 26.54px;
+  font: 400 22.29px/31px 'Perandory', serif; letter-spacing: -.018em; text-align: center; white-space: nowrap;
+  transform: translateY(-2.23px);
+  text-shadow: 0 .84px 1.38px rgba(0,0,0,.106);
+}
+.handle {
+  left: 131.68px; top: 475.23px; width: 110.61px; height: 28.67px;
+  font: 400 24.3px/33.5px 'LuxuriousScript', cursive; text-align: center; white-space: nowrap;
+  color: inherit; text-decoration: none; transform: translateY(-2.43px);
+  text-shadow: 0 .91px 1.5px rgba(0,0,0,.106);
+}
+
+.page.opening .envelope, .page.opening .seal { animation: pop .5s ease; }
+@keyframes pop { 50% { transform: scale(1.06); } }
+
+/* mờ dần khi chuyển sang Page 2 */
+body { transition: opacity .5s ease; }
+body.leaving { opacity: 0; }
