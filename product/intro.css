@@ -1,0 +1,55 @@
+/* Page 1 — hiệu ứng xuất hiện: các phần tử trượt lên lần lượt.
+   Dùng thuộc tính riêng translate / scale / opacity (không dùng transform)
+   để không đè lên transform sẵn có của mũ tốt nghiệp, con dấu, tiêu đề. */
+
+/* Chỉ ẩn khi JS đã chạy (html.js) và hiệu ứng chưa bắt đầu — nếu JS lỗi, trang vẫn hiện bình thường */
+html.js .page:not(.ready) > :not(.bg) { opacity: 0; }
+html.js .page:not(.ready) > .bg { opacity: 0; }
+
+@keyframes intro-rise {
+  from { opacity: 0; translate: 0 34px; scale: .96; }
+  to   { opacity: 1; translate: 0 0;    scale: 1; }
+}
+@keyframes intro-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes intro-seal {            /* con dấu: trượt lên + nảy nhẹ */
+  0%   { opacity: 0; translate: 0 34px; scale: .7; }
+  60%  { opacity: 1; translate: 0 -4px; scale: 1.08; }
+  100% { opacity: 1; translate: 0 0;    scale: 1; }
+}
+@keyframes intro-sink {            /* khi bấm con dấu: trượt lên rồi mờ đi */
+  to { opacity: 0; translate: 0 -26px; scale: .98; }
+}
+
+.page.ready > .bg { animation: intro-fade 1s ease both; }
+
+.page.ready > :not(.bg) {
+  animation: intro-rise .9s cubic-bezier(.22, .8, .3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.page.ready > .title-script { --d: 0ms; }
+.page.ready > .cap          { --d: 120ms; }
+.page.ready > .title-caps   { --d: 240ms; }
+.page.ready > .envelope     { --d: 400ms; }
+.page.ready > .seal         { --d: 620ms; animation-name: intro-seal; animation-duration: 1s; }
+.page.ready > .hint         { --d: 820ms; }
+.page.ready > .handle       { --d: 920ms; }
+
+/* Rời trang: các phần tử trượt lên và mờ dần theo thứ tự ngược */
+.page.leaving > :not(.bg) {
+  animation: intro-sink .45s ease-in forwards;
+  animation-delay: var(--o, 0ms);
+}
+.page.leaving > .handle  { --o: 0ms; }
+.page.leaving > .hint    { --o: 40ms; }
+.page.leaving > .envelope, .page.leaving > .seal { --o: 90ms; }
+.page.leaving > .title-caps   { --o: 140ms; }
+.page.leaving > .cap          { --o: 180ms; }
+.page.leaving > .title-script { --o: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .page:not(.ready) > * { opacity: 1; }
+  .page.ready > *, .page.leaving > * { animation: none !important; }
+}

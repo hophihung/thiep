@@ -1,21 +1,49 @@
-/* Hiệu ứng chuyển động Page 2 (tách riêng, không đụng vào DOM/CSS gốc của Canva) */
-html.js-reveal .rv {
-  opacity: 0;
-  translate: 0 36px;
-  scale: .96;
-  transition: opacity .9s cubic-bezier(.22,.8,.3,1) var(--rv-delay, 0ms),
-              translate .9s cubic-bezier(.22,.8,.3,1) var(--rv-delay, 0ms),
-              scale .9s cubic-bezier(.22,.8,.3,1) var(--rv-delay, 0ms);
-  will-change: opacity, translate, scale;
-}
-html.js-reveal .rv.rv-in { opacity: 1; translate: 0 0; scale: 1; }
+/* Page 2 — hiệu ứng xuất hiện khi cuộn (tách riêng, không đụng vào DOM/CSS gốc của Canva).
+   Mỗi phần tử có data-fx (tự gán bởi enhance.js, hoặc tự viết tay trong HTML để ghi đè):
+   rise | rise-slow | slide-left | slide-right | zoom | fade | draw | lines
+   Chỉ dùng opacity / translate / scale / rotate (thuộc tính riêng) nên không đè lên transform có sẵn. */
 
-/* ảnh/khung trang trí (ảnh polaroid, phong bì...) trượt nhẹ từ bên */
-html.js-reveal .rv.rv-img { translate: 0 48px; scale: .9; }
+html.js-reveal [data-fx] {
+  --dur: .9s; --ease: cubic-bezier(.22,.8,.3,1);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease) var(--rv-delay, 0ms),
+              translate var(--dur) var(--ease) var(--rv-delay, 0ms),
+              scale var(--dur) var(--ease) var(--rv-delay, 0ms),
+              rotate var(--dur) var(--ease) var(--rv-delay, 0ms);
+  will-change: opacity, translate, scale, rotate;
+}
+html.js-reveal [data-fx].rv-in { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+
+html.js-reveal [data-fx="rise"]       { translate: 0 36px; }
+html.js-reveal [data-fx="rise-slow"]  { translate: 0 48px; --dur: 1.3s; }
+html.js-reveal [data-fx="slide-left"] { translate: -70px 24px; rotate: -6deg; --dur: 1.1s; }
+html.js-reveal [data-fx="slide-right"]{ translate: 70px 24px;  rotate: 6deg;  --dur: 1.1s; }
+html.js-reveal [data-fx="zoom"]       { scale: .82; translate: 0 18px; --dur: 1s; }
+html.js-reveal [data-fx="fade"]       { --dur: 1.4s; }
+html.js-reveal [data-fx="draw"]       { scale: 0 1; transform-origin: 0 50%; --dur: 1.1s; }
+
+/* khối chữ nhiều dòng: bản thân khối không ẩn, từng dòng hiện lần lượt */
+html.js-reveal [data-fx="lines"] { opacity: 1; transition: none; will-change: auto; }
+html.js-reveal [data-fx="lines"] .rv-line {
+  opacity: 0; translate: 0 18px;
+  transition: opacity .8s cubic-bezier(.22,.8,.3,1) var(--line-delay, 0ms),
+              translate .8s cubic-bezier(.22,.8,.3,1) var(--line-delay, 0ms);
+}
+html.js-reveal [data-fx="lines"].rv-in .rv-line { opacity: 1; translate: 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js-reveal .rv { transition: none; opacity: 1; translate: 0 0; scale: 1; }
+  html.js-reveal [data-fx], html.js-reveal [data-fx] .rv-line {
+    transition: none; opacity: 1; translate: 0 0; scale: 1; rotate: 0deg;
+  }
 }
 
+/* ---- Tinh chỉnh khác ---- */
 /* Bỏ chân trang Điều khoản & Chính sách quyền riêng tư của Canva */
 .footer-overflow-container, #modal, #modal_backdrop, #privacy_policy_modal { display: none !important; }
+/* Link bản đồ: giữ nguyên giao diện chữ, chỉ thêm khả năng bấm */
+.map-link, .map-link:hover { color: inherit; text-decoration: none; cursor: pointer; pointer-events: auto; display: contents; }
+/* Ẩn thẻ span trống (chỉ chứa khoảng trắng, có gạch chân) */
+span.zYq_BQ[style*="text-decoration-line:underline"] { display: none !important; }
+
+/* Lớp phủ bấm mở Google Maps trên khung bản đồ nhỏ */
+.map-box-overlay { position: absolute; inset: 0; z-index: 20; cursor: pointer; display: block; }

@@ -13,6 +13,7 @@ seal.addEventListener('click', (e) => {
   e.preventDefault();
   const p = document.getElementById('page1');
   p.classList.add('opening');
-  document.body.classList.add('leaving');
-  setTimeout(() => { window.location.href = seal.dataset.next; }, 550);
+  p.classList.add('leaving');           // các phần tử trượt lên + mờ dần (intro.css)
+  setTimeout(() => document.body.classList.add('leaving'), 450);
+  setTimeout(() => { window.location.href = seal.dataset.next; }, 950);
 });

@@ -1,10 +1,43 @@
-/* Page 2: hiệu ứng xuất hiện khi cuộn + chân trang (Điều khoản / Quyền riêng tư) */
+/* Page 2 — hiệu ứng xuất hiện khi cuộn.
+   Tự phân loại từng phần tử và gán data-fx. Muốn đổi hiệu ứng cho một phần tử:
+   thêm data-fx="..." trực tiếp vào thẻ .DF_utQ trong index.html (giá trị có sẵn sẽ được giữ nguyên). */
 (function () {
-  var scroller = document.querySelector('.ZRRuDw') || null;
-  var root = document.documentElement;
-  var sections = document.querySelectorAll('section[id^="PB"]');
   if (!('IntersectionObserver' in window)) return;
-  root.classList.add('js-reveal');
+  var root = document.documentElement;
+  var scroller = document.querySelector('.ZRRuDw') || null;
+  var sections = document.querySelectorAll('section[id^="PB"]');
+  var VALID = ['rise', 'rise-slow', 'slide-left', 'slide-right', 'zoom', 'fade', 'draw', 'lines'];
+
+  // các dòng chữ nhìn thấy (bỏ lớp chữ trong suốt chỉ dùng để đổ bóng)
+  function visibleLines(el) {
+    return [].filter.call(el.querySelectorAll('p'), function (p) {
+      return !/color:\s*transparent/.test(p.getAttribute('style') || '');
+    });
+  }
+
+  function classify(el, sec) {
+    if (el.querySelector('iframe')) return 'zoom';
+    var hasImg = !!el.querySelector('img');
+    var hasText = visibleLines(el).length > 0;
+    if (!hasImg && !hasText && el.querySelector('svg')) return 'draw';
+
+    var r = el.getBoundingClientRect(), s = sec.getBoundingClientRect();
+    if (hasText && !hasImg) {
+      var lines = visibleLines(el);
+      var txt = lines.map(function (p) { return p.textContent; }).join('').trim();
+      var multi = lines.length > 1 || /<br/i.test(el.innerHTML) || txt.length > 60;
+      if (multi) return 'lines';
+      return r.height > 40 ? 'rise-slow' : 'rise';
+    }
+    if (hasImg) {
+      if (r.width * r.height > s.width * s.height * 0.45) return 'fade';        // ảnh nền lớn
+      if (r.width < 80) return 'zoom';                                           // hình nhỏ, ngôi sao...
+      var cx = (r.left + r.width / 2 - s.left) / s.width;
+      if (Math.abs(cx - 0.5) < 0.12) return 'zoom';
+      return cx < 0.5 ? 'slide-left' : 'slide-right';
+    }
+    return 'rise';
+  }
 
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
@@ -12,31 +45,21 @@
     });
   }, { root: scroller, threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
+  var items = [];
   sections.forEach(function (sec) {
-    // chỉ lấy phần tử ngoài cùng của lớp nội dung (không lấy phần tử lồng nhau)
     var all = sec.querySelectorAll('.DF_utQ');
     var tops = [].filter.call(all, function (el) { return !el.parentElement.closest('.DF_utQ'); });
     tops.forEach(function (el, i) {
-      el.classList.add('rv');
-      if (el.querySelector('img') && !el.querySelector('p')) el.classList.add('rv-img');
+      var fx = el.getAttribute('data-fx');
+      if (VALID.indexOf(fx) < 0) { fx = classify(el, sec); el.setAttribute('data-fx', fx); }
       el.style.setProperty('--rv-delay', Math.min(i * 70, 560) + 'ms');
-      io.observe(el);
+      if (fx === 'lines') {
+        visibleLines(el).forEach(function (p, k) { p.classList.add('rv-line'); p.style.setProperty('--line-delay', (k * 140) + 'ms'); });
+      }
+      items.push(el);
     });
   });
 
-  // Chân trang: mở/đóng hộp thoại
-  var backdrop = document.getElementById('modal_backdrop');
-  function show(m, on) {
-    if (!m) return;
-    m.style.opacity = on ? 1 : ''; m.style.visibility = on ? 'visible' : ''; m.style.pointerEvents = on ? 'auto' : '';
-    if (backdrop) { backdrop.style.opacity = on ? 1 : ''; backdrop.style.visibility = on ? 'visible' : ''; backdrop.style.pointerEvents = on ? 'auto' : ''; }
-  }
-  var m1 = document.getElementById('modal'), m2 = document.getElementById('privacy_policy_modal');
-  function on(id, fn) { var e = document.getElementById(id); if (e) e.addEventListener('click', fn); }
-  on('report_button', function () { show(m1, true); });
-  on('privacy_policy_button', function () { show(m2, true); });
-  on('form_close_initial', function () { show(m1, false); });
-  on('form_close_privacy_policy', function () { show(m2, false); });
-  on('modal_backdrop', function () { show(m1, false); show(m2, false); });
-  on('form_report', function () { var b = document.getElementById('form_report'); window.open(b.getAttribute('data-report-url'), '_blank'); });
+  root.classList.add('js-reveal');
+  items.forEach(function (el) { io.observe(el); });
 })();
